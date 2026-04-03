@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.parent:hover ul {
+    display: block;
+}
+/*
+::-webkit-scrollbar {
+    display: none;
+}*/
+.hero {
+    background-image: url("./greencart_assets/main_banner_bg.png");
+    height: 500px;
+    background-size: cover;
+}
+.info {
+    background-image: url("./greencart_assets/bottom_banner_image.png");
+    height: 500px;
+    background-size: cover;}
