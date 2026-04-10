@@ -24,12 +24,11 @@ const Add = () => {
     img2&&formData.append("image2",img2)
     img3&&formData.append("image3",img3)
     img4&&formData.append("image4",img4)
-    formData.append("name",name)
+    formData.append("name",name.trim())
     formData.append("description",description)
     formData.append("category",category)
     formData.append("price",price)
     formData.append("offerPrice",offerPrice)
-    console.log(formData)
     
     try {
       axios.defaults.withCredentials = true
@@ -128,7 +127,7 @@ const Add = () => {
             <span>
               product price
             </span>
-            <input type='number' placeholder='0' className='border-[1px] p-[5px]'  value={price}  onChange={(e)=> {
+            <input type='number' min={0} className='border-[1px] p-[5px]'  value={price}  onChange={(e)=> {
             setPrice(Number(e.target.value))
           }}  />
           </div>

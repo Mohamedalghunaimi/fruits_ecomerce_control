@@ -8,15 +8,16 @@ export const context = createContext()
 const Provider = ({children}) => {
   const [showLogin,setShowLogin] = useState(false)
   const [search,setSearch] = useState("")
-  const [cart,setCart] = useState({})
+  const [cart,setCart] = useState(false)
   const [isAuth,setIsAuth] =  useState(false)
   const [address,setAddress] = useState(null)
+    const [products,setProducts] = useState([])
+  
   const addToCart = async(productId)=> {
 
     try {
         axios.defaults.withCredentials = true
         const {data} = await axios.post("http://localhost:5000/api/product/addProduct",{productId})
-        console.log(data)
         if(data.success) {
           toast.success("product is added successfully")
           
@@ -32,12 +33,10 @@ const Provider = ({children}) => {
           setShowLogin(true)
         }
     } catch (error) {
+      console.log(error)
       toast.error(error.message)
       
     }
-
-    
-
   }
   const getCartData = async()=> {
     try {
@@ -46,7 +45,7 @@ const Provider = ({children}) => {
       if(data.success) {
         setCart(data.cart)
       }else {
-        //toast.error(data.message)
+        toast.error(data.message)
       }
     } catch (error) {
         toast.error(error.message)
@@ -64,12 +63,30 @@ const Provider = ({children}) => {
     let templete = structuredClone(cart)
     let totalPrice = 0;
     for(let item of Object.keys(templete)) {
-      const product = dummyProducts.find((element)=>element._id===item)
+      const product = products.find((element)=>element._id===item)
       totalPrice+=product.offerPrice*templete[item]
     }
     return totalPrice
   }
-  
+  const getAllProducts = async() => {
+    try {
+      const {data} = await axios.get("http://localhost:5000/api/product")
+      if(data.success) {
+        setProducts(data.products)
+
+      }else {
+        toast.error(data.message)
+      }
+    } catch (error) {
+      console.error(error)
+
+      
+    }
+  }
+  useEffect(()=> {
+    getAllProducts()
+
+  },[])
     const updateFromCart = async(productId,value)=> {
         let copy = structuredClone(cart)
         copy[productId] = Number(value)
@@ -87,14 +104,14 @@ const Provider = ({children}) => {
 
     }
     const removeFromCart = async(productId)=> {
-        let copy = structuredClone(cart)
-        delete copy[productId]
-        setCart(copy)
+
         try {
           const {data} = await axios.post("http://localhost:5000/api/product/deleteProduct",{productId})
-          if(!data.success) {
-            toast.error(data.message)
+          if(data.success) {
+            toast.success(data.message)
+            setCart(data.cart)
           }
+          console.log(data)
           
         } catch (error) {
           toast.error(error.message)
@@ -152,9 +169,15 @@ const Provider = ({children}) => {
   }
   useEffect(()=> {
     verifyIsAuth()
-    getCartData()
+    
     
   },[])
+  useEffect(()=> {
+    if(isAuth) {
+        getCartData()
+    }
+
+  },[isAuth])
   const [cartDetails,setCartDetails] = useState([])
 
   const value = {
@@ -163,7 +186,8 @@ const Provider = ({children}) => {
     cart,setCart,
     addToCart,totalNumberInCart,getTotalAmount,
     updateAtCart,isAuth,setIsAuth,getCartData,removeFromCart,updateFromCart,
-    address,setAddress,cartDetails,setCartDetails
+    address,setAddress,cartDetails,setCartDetails,
+    products,setProducts
   }
   return (
     <context.Provider value={value}>

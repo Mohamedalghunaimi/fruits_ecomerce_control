@@ -26,7 +26,7 @@ const schema = new mongoose.Schema({
     },
     address:{
         type:Object,
-        required:true
+        required:false
     }
 
 },{timestamps:true})

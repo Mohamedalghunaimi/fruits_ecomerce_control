@@ -7,7 +7,7 @@ import { context } from './Provider'
 const CommenUse = ({products}) => {
       const {cart,addToCart,updateAtCart} = useContext(context)
     
-  return (
+  return products.length? (
    <div className='container mx-auto flex-1 mb-[50px]'>
                <div className='grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-[20px]'>
                    {
@@ -83,7 +83,9 @@ const CommenUse = ({products}) => {
                    }
                </div>
            </div>
-  )
+  ):(<div className='flex-1 flex items-center justify-center capitalize font-semibold text-2xl text-slate-700'>
+    there is no items
+  </div>)
 }
 
 export default CommenUse

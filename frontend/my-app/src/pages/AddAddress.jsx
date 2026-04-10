@@ -22,9 +22,8 @@ const AddAddress = () => {
             console.log(data)
             if(data.success) {
                 nav("/cart")
-            }else {
-                
-                nav("/cart")
+            } else {
+                toast.error(data.message)
             }
         } catch (error) {
             toast.error(error.message)

@@ -9,6 +9,13 @@ const addOrder = async(req,res,next)=> {
     const userId = req.id
     const {items,paymentMethod,amount} = req.body
     const {origin}=req.headers
+    console.log(process.env.stripe_secret)
+    if(!stripe&&paymentMethod!=='cash on delivery') {
+        return res.json({
+            success:false,
+            message:"payment error"
+        })
+    }
     
     try {
         await main()
@@ -64,7 +71,7 @@ const addOrder = async(req,res,next)=> {
         console.log(error)
         res.json({
             success:false,
-            message:error.message
+            message:"somthing went wrong in server"
         })    
     }
 }

@@ -31,9 +31,14 @@ const OrderSummary = () => {
 
         const setOrder = async()=> {
             try {
+                /*
                 if(!address||!method) {
                     return toast.error("missing details")
+                } */
+                if(method==='cash on delivery'&&!address) {
+                    return toast.error("missing address")
                 }
+
                 axios.defaults.withCredentials = true
                 const {data} = await axios.post("http://localhost:5000/api/order/add",{
                     address,items:cartDetails,paymentMethod:method,amount:getTotalAmount()+0.02*getTotalAmount()

@@ -32,6 +32,7 @@ const MyOrders = () => {
         <div className='container mx-auto py-[20px]'>
             <Navbar />
         </div>
+        {myOrders.length?
         <div className='flex-1 container mx-auto'>
             <h1>
                 my orders
@@ -106,6 +107,10 @@ const MyOrders = () => {
             </div>
 
         </div>
+        :<div className=' flex-1 w-full flex justify-center items-center capitalize text-slate-700 text-2xl font-bold'>
+            there is no order yet
+        </div>}
+
         <Footer />
       
     </div>

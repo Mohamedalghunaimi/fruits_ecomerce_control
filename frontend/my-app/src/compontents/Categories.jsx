@@ -8,7 +8,7 @@ const Categories = () => {
     <div className='mt-[40px] mb-[20px]  text-gray-600 font-semibold capitalize text-3xl '>
         categories
     </div>
-    <div className='grid grid-flow-col overflow-x-scroll gap-[20px]'>
+    <div className='grid grid-flow-col overflow-x-auto gap-[20px]'>
         {categories.map((category)=> {
             return (<>
             <Link to={`/product/${category.path}`}>

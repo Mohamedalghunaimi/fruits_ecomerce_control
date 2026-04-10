@@ -140,7 +140,9 @@ const adminLogout = async(req,res,next)=> {
 const getAllProducts = async (req,res,next)=> {
     try {
         await main();
-        const products = await Product.find({})
+        const products = await Product.find({
+            inStock:true
+        })
         res.json({
             success:true,
             products
@@ -154,10 +156,11 @@ const getAllProducts = async (req,res,next)=> {
     }
 }
 const getProductById = async(req,res,next) => {
-    const {id} = req.body
+    const {id} = req.params
+    console.log(id)
     try {
         await main()
-        const product = await Product.findById(id)
+        const product = await Product.findOne({_id:id,inStock:true})
         if(!product) {
             return res.json({
                 success:false,
@@ -169,6 +172,7 @@ const getProductById = async(req,res,next) => {
             product
         })
     } catch (error) {
+        console.error(error)
         res.json({
             success:false,
             message:error.message

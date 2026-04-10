@@ -1,5 +1,5 @@
 import React, { useContext} from 'react'
-import { assets, dummyProducts } from '../greencart_assets/assets'
+import { assets } from '../greencart_assets/assets'
 //import { Link } from 'react-router-dom'
 import { FaSearch } from "react-icons/fa";
 import { MdOutlineShoppingCart } from "react-icons/md";
@@ -11,11 +11,11 @@ import { toast } from 'react-toastify';
 
 const Navbar = () => {
     
-    const {setShowLogin,search,setSearch,totalNumberInCart,isAuth,setIsAuth,setCart,setAddress} = useContext(context)
+    const {setShowLogin,search,setSearch,totalNumberInCart,isAuth,setIsAuth,setCart,setAddress,products} = useContext(context)
     const nav = useNavigate()
     const location = useLocation()
     const filterBySearch = ()=> {
-        const product = dummyProducts.find((item)=> {
+        const product = products.find((item)=> {
             if(item.name.toLowerCase()===search.toLowerCase()) {
                 return true
             }
@@ -87,6 +87,8 @@ const Navbar = () => {
                     <FaSearch />
                 </span>
             </li>
+            {
+                isAuth&&
             <li className='relative  cursor-pointer' onClick={()=> {
                 if(isAuth) {
                     nav("/cart")
@@ -101,6 +103,8 @@ const Navbar = () => {
                     {totalNumberInCart()}
                 </div>
             </li>
+            }
+
                 {!isAuth?
                 <li>
                 <button className='bg-green-500 cursor-pointer text-white capitalize px-[20px] py-[5px] rounded-2xl'onClick={()=>{

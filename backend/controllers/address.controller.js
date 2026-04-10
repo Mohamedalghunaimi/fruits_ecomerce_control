@@ -4,19 +4,20 @@ const { main } = require("../models/User")
 const setAddress = async(req,res,next)=> {
     const userId = req.id
     const {address} = req.body
-    //console.log("adddd",address)
+    console.log({address})
     try {
         await main();
-        const address = await Address.findOne({userId})
-        if(!address) {
+        const existingAddress = await Address.findOne({userId})
+        if(!existingAddress) {
             const newAddress = new Address({
-                ...address,userId
+                userId,
+                ...address
+
             })
             await newAddress.save();
 
         }else {
-            const x= await Address.findOneAndUpdate({userId},{...req.body.address},{new:true})
-            //console.log(x)
+            await Address.findOneAndUpdate({userId},{...req.body.address},{new:true})
 
         }
     res.json({

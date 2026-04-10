@@ -51,7 +51,6 @@ const register = async (req,res,next) => {
 }
 const login = async(req,res,next) => {
     const {email,password} = req.body
-    console.log(req.body)
     try {
         await main();
         const user = await User.findOne({email})
@@ -202,7 +201,8 @@ const removeFromCart = async (req,res,next) => {
         await user.save();
         res.json({
             success:true,
-            message:"product is deleted"
+            message:"product is deleted",
+            cart:user.cartData
         })
     } catch (error) {
         res.json({

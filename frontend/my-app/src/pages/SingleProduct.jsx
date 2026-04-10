@@ -8,21 +8,38 @@ import { FaRegStar } from "react-icons/fa";
 import { FaShoelace } from "react-icons/fa6";
 import RelatedProducts from '../compontents/RelatedProducts'
 import { context } from './Provider'
+import axios from 'axios'
+import { toast } from 'react-toastify'
 
 const SingleProduct = () => {
   const {id,category}= useParams();
   const [product,setProduct] = useState(false)
   const [index,setIndex] = useState(0)
   const {addToCart} = useContext(context)
-  useEffect(()=> {
-    const copy = dummyProducts.slice();
-    setProduct(copy.find((item)=> {
-      if(item._id===id) {
-        return true
+  const getItem = async()=> {
+    try {
+      const {data} = await axios.get(`http://localhost:5000/api/product/${id}`);
+      if(data.success) {
+        setProduct(data.product)
+      } else {
+        toast.error(data.message)
       }
-      return false
-    }))
-  },[dummyProducts,id])
+      
+    } catch (error) {
+      console.error(error)
+      
+    } finally {
+
+    }
+
+  }
+  useEffect(()=> {
+
+   if(id) {
+   getItem()
+
+   }
+  },[id])
 
 
   return product? (
@@ -35,12 +52,12 @@ const SingleProduct = () => {
             <span className='hover:underline' ><Link to="/">home</Link></span>/<span className='hover:underline' ><Link to={"/products"}>products</Link></span>/<span className='hover:underline' ><Link to={`/product/${category}`}>{category}</Link></span>/<span className='text-green-400'>{product.name}</span>
 
           </h1>
-          <div className='container mx-auto flex gap-[30px] my-[50px] '>
-            <div className='w-[50%] min-h-[400px]   flex gap-[10px] flex-wrap lg:flex-nowrap'>
-              <div className='flex flex-col justify-between'>
+          <div className='container mx-auto px-5   grid grid-cols-1 gap-10 items-start lg:grid-cols-2 my-[50px] '>
+            <div className=' min-h-[400px]   flex gap-[10px] items-start flex-wrap lg:flex-nowrap'>
+              <div className='grid grid-cols-4 grid-rows-1   sm:grid-rows-4  sm:grid-cols-1 justify-between'>
                 {product.image.map((img,ind)=> {
                   return(<>
-                  <div className='w-[150px] h-[23%] cursor-pointer border-[1px]' onClick={()=> {
+                  <div className=' w-[150px] h-[150px] cursor-pointer border-[1px]' onClick={()=> {
                     setIndex(ind)
                   }}>
                     <img src={img} alt="" className='w-[100%] h-[100%]'/>
@@ -49,7 +66,7 @@ const SingleProduct = () => {
                 })}
               </div>
               <div className='border-[1px]'>
-                <img src={product.image[index]} alt="" className='h-[100%] min-w-[400px]' />
+                <img src={product.image[index]} alt="" className='' />
               </div>
             </div>
             <div className='flex-1 flex flex-col gap-[10px]'>
@@ -104,7 +121,9 @@ const SingleProduct = () => {
         <Footer/>
       
     </div>
-  ):(<></>)
+  ):(<>
+
+  </>)
 }
 
 export default SingleProduct

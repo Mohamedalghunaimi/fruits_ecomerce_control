@@ -2,27 +2,31 @@ import React, { useContext, useEffect } from 'react'
 import { context } from './Provider'
 import Navbar from '../compontents/Navbar'
 import Footer from '../compontents/Footer'
-import { dummyProducts } from '../greencart_assets/assets'
 import { CiCircleRemove } from "react-icons/ci";
 import { GrFormPreviousLink } from "react-icons/gr";
 import { useNavigate } from 'react-router-dom'
 import OrderSummary from '../compontents/OrderSummary'
 
 const Cart = () => {
-    const {cart,removeFromCart,updateFromCart,cartDetails,setCartDetails} = useContext(context)
+    const {cart,removeFromCart,updateFromCart,cartDetails,setCartDetails,products} = useContext(context)
     const nav= useNavigate()
-    useEffect(()=> {
+    const getCartDetails = () => {
         let temple = []
+        
         for(let item of Object.keys(cart)) {
-            const product = dummyProducts.find((ele)=> ele._id===item)
+            const product = products.find((ele)=> ele._id===item)
             temple.push({...product,quantity:cart[item]})
         }
         setCartDetails(temple)
-    },[cart,dummyProducts])
-    
+    }
+    useEffect(()=> {
+        getCartDetails()
+        
+
+    },[cart,products])
     
 
-  return  (
+  return   (
       <div className='flex flex-col min-h-screen'>
         <div className='container mx-auto py-[20px] border-b-[1px]'>
             <Navbar />
